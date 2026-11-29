@@ -1,0 +1,13 @@
+:root {
+  --color-primary: #13834b;
+  --color-primary-contrast: #ffffff;
+  --color-bg: #f5f8f6;
+  --color-surface: #ffffff;
+  --color-text: #18251e;
+  --color-muted: #77847c;
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 14px;
+  --color-border: #e8eee9;
+  --color-soft: #edf7f0;
+}
