@@ -1,0 +1,107 @@
+[
+  {
+    "id": "halaman-login",
+    "filename": "01-halaman-login.html",
+    "title": "01. Tampilan Awal & Halaman Masuk Staf",
+    "category": "Awal & Publik",
+    "description": "Tampilan pembuka aplikasi dengan logo Klinik Pratama Rahayu, ringkasan fitur, pemilih akun cepat, serta login kata sandi atau PIN."
+  },
+  {
+    "id": "layout-navigasi",
+    "filename": "02-layout-navigasi.html",
+    "title": "02. Kerangka Layout & Navigasi Utama",
+    "category": "Komponen Bersama",
+    "description": "Struktur sidebar navigasi berbasis peran, bilah atas kontekstual, dan modal pengaturan PIN cepat staf."
+  },
+  {
+    "id": "dashboard",
+    "filename": "03-dashboard.html",
+    "title": "03. Dashboard Ringkasan Layanan Hari Ini",
+    "category": "Operasional Petugas",
+    "description": "Ringkasan metrik kunjungan harian, status antrean per poliklinik, dan daftar pendaftaran terbaru hari ini."
+  },
+  {
+    "id": "pendaftaran-pasien-baru",
+    "filename": "04-pendaftaran-pasien-baru.html",
+    "title": "04. Pendaftaran Pasien Baru",
+    "category": "Operasional Petugas",
+    "description": "Formulir pendaftaran pasien baru dengan pembuatan No. RM otomatis per hari kunjungan, penjamin Umum/BPJS, dan bukti antrean."
+  },
+  {
+    "id": "pendaftaran-pasien-lama",
+    "filename": "05-pendaftaran-pasien-lama.html",
+    "title": "05. Pendaftaran Kunjungan Pasien Lama",
+    "category": "Operasional Petugas",
+    "description": "Pencarian cepat pasien lama berdasarkan No. RM, NIK, No. BPJS, atau nama untuk didaftarkan kunjungan baru."
+  },
+  {
+    "id": "data-pasien",
+    "filename": "06-data-pasien.html",
+    "title": "06. Data Induk Pasien",
+    "category": "Operasional Petugas",
+    "description": "Direktori seluruh pasien terdaftar dengan fitur pencarian, riwayat kunjungan pasien, pendaftaran ulang, dan ubah identitas."
+  },
+  {
+    "id": "riwayat-data-harian",
+    "filename": "07-riwayat-data-harian.html",
+    "title": "07. Riwayat Kunjungan & Data Pasien Harian",
+    "category": "Operasional Petugas",
+    "description": "Tampilan daftar pasien harian dan riwayat kunjungan terdaftar dengan filter tanggal harian/rentang, pintasan tanggal aktif, dan ekspor PDF."
+  },
+  {
+    "id": "panel-antrean",
+    "filename": "08-panel-antrean.html",
+    "title": "08. Panel Antrean Poliklinik (Petugas)",
+    "category": "Operasional Petugas",
+    "description": "Panel pemanggilan antrean FIFO per poliklinik, status sedang dipanggil, menunggu, selesai, dan daftar antrean harian."
+  },
+  {
+    "id": "layar-antrean-publik",
+    "filename": "09-layar-antrean-publik.html",
+    "title": "09. Layar Antrean Publik (Ruang Tunggu)",
+    "category": "Awal & Publik",
+    "description": "Tampilan layar monitor ruang tunggu publik tanpa data pribadi pasien yang menampilkan nomor antrean dipanggil per poliklinik."
+  },
+  {
+    "id": "kelola-pengguna",
+    "filename": "10-kelola-pengguna.html",
+    "title": "10. Kelola Pengguna (Administrator)",
+    "category": "Administrator",
+    "description": "Manajemen akun Administrator dan Petugas Pendaftaran beserta status aktif dan pengaturan PIN cepat."
+  },
+  {
+    "id": "kelola-poliklinik",
+    "filename": "11-kelola-poliklinik.html",
+    "title": "11. Kelola Poliklinik (Administrator)",
+    "category": "Administrator",
+    "description": "Pengaturan unit poliklinik beserta kode huruf awalan nomor antrean harian."
+  },
+  {
+    "id": "kelola-dokter",
+    "filename": "12-kelola-dokter.html",
+    "title": "12. Kelola Dokter (Administrator)",
+    "category": "Administrator",
+    "description": "Manajemen data dokter klinik beserta poliklinik penempatan dan nomor telepon."
+  },
+  {
+    "id": "jadwal-praktik",
+    "filename": "13-jadwal-praktik.html",
+    "title": "13. Jadwal Praktik Dokter (Administrator)",
+    "category": "Administrator",
+    "description": "Pengaturan hari dan jam praktik setiap dokter sebagai validasi pemilihan dokter pada formulir pendaftaran."
+  },
+  {
+    "id": "laporan-kunjungan",
+    "filename": "14-laporan-kunjungan.html",
+    "title": "14. Laporan Riwayat & Kunjungan Pasien (Administrator)",
+    "category": "Administrator",
+    "description": "Rekapitulasi kunjungan harian, mingguan, dan bulanan beserta filter penjamin Umum/BPJS dan ekspor PDF."
+  },
+  {
+    "id": "modal-riwayat-pasien",
+    "filename": "15-modal-riwayat-pasien.html",
+    "title": "15. Modal Riwayat Kunjungan Pasien",
+    "category": "Komponen Bersama",
+    "description": "Panel rincian identitas pasien lengkap bersama riwayat kronologis seluruh kunjungan pasien dari awal terdaftar."
+  }
+]
