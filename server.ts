@@ -7,7 +7,7 @@ import { syncConfiguredAdminFromEnv } from './server/auth.ts';
 import { initSchema, seedMasterAndPatients } from './server/db.ts';
 import { apiRouter } from './server/routes.ts';
 
-dotenv.config();
+dotenv.config({ path: ['.env.local', '.env'] });
 
 initSchema();
 seedMasterAndPatients();
@@ -16,9 +16,17 @@ syncConfiguredAdminFromEnv();
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
+app.set('trust proxy', 1);
 app.use(express.json({ limit: '1mb' }));
 
 app.use('/api', apiRouter);
+app.use('/api', (_req, res) => {
+  res.status(404).json({ message: 'Endpoint tidak ditemukan.' });
+});
+app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  const bad = err instanceof SyntaxError;
+  res.status(bad ? 400 : 500).json({ message: bad ? 'Format data tidak valid.' : 'Terjadi kesalahan pada server.' });
+});
 
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {

@@ -53,30 +53,23 @@ function parseCookies(cookieHeader: string | undefined): Record<string, string> 
   return result;
 }
 
+function cookieAttrs(res: Response, value: string, maxAge: number): string {
+  const attrs = [`${SESSION_COOKIE_NAME}=${value}`, 'Path=/', `Max-Age=${maxAge}`, 'HttpOnly'];
+  // HTTPS (mis. AI Studio / Cloud Run): cookie lintas-iframe. HTTP lokal: SameSite=Lax agar tetap tersimpan.
+  if (res.req?.secure) {
+    attrs.push('Secure', 'SameSite=None', 'Partitioned');
+  } else {
+    attrs.push('SameSite=Lax');
+  }
+  return attrs.join('; ');
+}
+
 export function setSessionCookie(res: Response, token: string): void {
-  const attrs = [
-    `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}`,
-    'Path=/',
-    'Max-Age=43200',
-    'HttpOnly',
-    'Secure',
-    'SameSite=None',
-    'Partitioned',
-  ];
-  res.setHeader('Set-Cookie', attrs.join('; '));
+  res.setHeader('Set-Cookie', cookieAttrs(res, encodeURIComponent(token), 43200));
 }
 
 export function clearSessionCookie(res: Response): void {
-  const attrs = [
-    `${SESSION_COOKIE_NAME}=`,
-    'Path=/',
-    'Max-Age=0',
-    'HttpOnly',
-    'Secure',
-    'SameSite=None',
-    'Partitioned',
-  ];
-  res.setHeader('Set-Cookie', attrs.join('; '));
+  res.setHeader('Set-Cookie', cookieAttrs(res, '', 0));
 }
 
 function isSameOriginOrCustomHeader(req: Request): boolean {
@@ -145,23 +138,22 @@ export function syncConfiguredAdminFromEnv(): void {
   const envPass = process.env.ADMIN_INITIAL_PASSWORD?.trim();
   if (!envPass) return;
 
-  const hash = bcrypt.hashSync(envPass, 10);
   const existing = db
     .prepare("SELECT id FROM users WHERE username = 'admin'")
     .get() as { id: number } | undefined;
 
+  // Password awal hanya dipakai saat akun admin belum ada, supaya
+  // password yang sudah diganti tidak tertimpa setiap server restart.
   if (existing) {
-    db.prepare("UPDATE users SET password = ?, role = 'admin', aktif = 1 WHERE id = ?").run(
-      hash,
-      existing.id
-    );
     seedSampleVisitsIfEmpty(existing.id);
-  } else {
-    const info = db
-      .prepare("INSERT INTO users (name, username, password, role, aktif) VALUES (?, 'admin', ?, 'admin', 1)")
-      .run('Administrator Klinik', hash);
-    seedSampleVisitsIfEmpty(info.lastInsertRowid as number);
+    return;
   }
+
+  const hash = bcrypt.hashSync(envPass, 10);
+  const info = db
+    .prepare("INSERT INTO users (name, username, password, role, aktif) VALUES (?, 'admin', ?, 'admin', 1)")
+    .run('Administrator Klinik', hash);
+  seedSampleVisitsIfEmpty(info.lastInsertRowid as number);
 }
 
 export function requireAuth(req: AuthenticatedRequest, res: Response, next: NextFunction): void {

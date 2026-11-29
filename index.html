@@ -1,76 +1,17 @@
 <!doctype html>
 <html lang="id">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Sistem informasi pendaftaran pasien dan antrean Klinik Pratama Rahayu." />
-  <title>SIP Klinik Pratama Rahayu</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/theme.css" />
-  <link rel="stylesheet" href="/styles.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-
-<body>
-  <div class="app" id="app">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#dashboard" aria-label="Klinik Pratama Rahayu beranda">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48">
-            <circle cx="24" cy="24" r="21" />
-            <circle cx="24" cy="24" r="17" />
-            <path d="M20 10h8v10h10v8H28v10h-8V28H10v-8h10z" />
-          </svg></span>
-        <span><strong>Klinik Rahayu</strong><small>Sistem Informasi Klinik</small></span>
-      </a>
-      <div class="sidebar-label">MENU UTAMA</div>
-      <nav class="nav" aria-label="Navigasi utama">
-        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
-        <button class="nav-item" data-view="registration"><span class="nav-icon">＋</span>Pendaftaran</button>
-        <button class="nav-item" data-view="patients"><span class="nav-icon">♙</span>Data Pasien</button>
-        <button class="nav-item" data-view="queue"><span class="nav-icon">☷</span>Antrean Poliklinik<span class="nav-count" id="queueCount">4</span></button>
-        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span>Riwayat Kunjungan</button>
-        <button class="nav-item" data-view="reports"><span class="nav-icon">▤</span>Laporan</button>
-      </nav>
-      <div class="sidebar-label admin-label">PENGELOLAAN</div>
-      <nav class="nav" aria-label="Pengelolaan klinik">
-        <button class="nav-item" data-view="doctors"><span class="nav-icon">✚</span>Dokter & Poliklinik</button>
-        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Pengaturan</button>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="help-card">
-          <div class="help-symbol">?</div><strong>Butuh bantuan?</strong>
-          <p>Hubungi tim dukungan klinik untuk kendala aplikasi.</p><a href="mailto:admin@klinikrahayu.id">Hubungi admin <span>↗</span></a>
-        </div>
-        <button class="profile" id="profileButton"><span class="avatar">AR</span><span class="profile-copy"><strong>Admin Rahayu</strong><small>Administrator</small></span><span class="profile-more">•••</span></button>
-      </div>
-    </aside>
-    <main class="main">
-      <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
-        <div class="breadcrumb"><span>Klinik Pratama Rahayu</span><span class="crumb-sep">/</span><strong id="crumbTitle">Dashboard</strong></div>
-        <div class="topbar-right">
-          <div class="today"><span class="live-dot"></span><span id="todayText"></span></div><button class="icon-button notification" id="notificationButton" aria-label="Notifikasi">♧<i></i></button><span class="top-avatar">AR</span>
-        </div>
-      </header>
-      <div class="content" id="content"></div>
-      <footer class="footer"><span>© <span id="year"></span> Klinik Pratama Rahayu</span><span>Merawat dengan sepenuh hati <b>♥</b></span></footer>
-    </main>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="modal-backdrop" id="modalBackdrop" hidden>
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head">
-        <div><span class="eyebrow">KLINIK PRATAMA RAHAYU</span>
-          <h2 id="modalTitle">Detail Pasien</h2>
-        </div><button class="icon-button modal-close" id="modalClose" aria-label="Tutup">×</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </section>
-  </div>
-  <script src="/app.js" defer></script>
-</body>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIP Klinik Pratama Rahayu</title>
+    <meta name="description" content="Sistem Informasi Pendaftaran Pasien dan Antrean Poliklinik pada Klinik Pratama Rahayu." />
+    <link rel="icon" type="image/png" href="/assets/aistudio/Rahayu_Clinic_Emblem_Logo_07f970d3.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&family=JetBrains+Mono:wght@400..700&family=Plus+Jakarta+Sans:wght@500..700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
